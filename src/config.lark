@@ -1,0 +1,20 @@
+start: declaration*
+declaration: NAME ":" value
+?value: INT -> number
+      | STRING -> string
+      | array
+      | expression
+array: "[" [value ("," value)*] "]"
+expression: "#{" item+ "}"
+?item: value
+     | NAME -> reference
+     | OP -> operation
+
+INT: /[+-]?\d+/
+NAME: /[_A-Z][_a-zA-Z0-9]*/
+STRING: /@"[^"\r\n]*"/
+OP: "+" | "-" | "mod()" | "print()"
+COMMENT: /'[^\r\n]*/
+%import common.WS
+%ignore WS
+%ignore COMMENT
